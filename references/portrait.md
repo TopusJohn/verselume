@@ -18,7 +18,7 @@
 
 复制同目录 portrait.json 到素材目录，每首一份，文件名和 id 各自唯一。示范文字需换成目标唱段。素材路径相对 JSON。顶层 audio 和 start 指向录音文件及其秒数，frames 为 30 fps 下的总帧数。所有镜头与歌词的 f 按成片帧计，两表分别从 0 严格递增。末段延续到成片结束，空字串可让字幕消失。需单独显示片名时给第一句加 "poster": true 并填好文字。
 
-cover 和 shots 中的 file、start（秒）决定原片取景。center 横向归一化，0.5 为画心，endcenter 用于跟随人物横移。top、bottom 限定源帧可用高度。fill 为所占竖屏画高（建议 0.72 至 1），exposure 大于 1 时提亮。先检查原片旋转方向，确保区间足够。credit 可指定封面署名，subtitle 可写英文副题。emoji 的键是歌词起始帧的字符串。分组标记 | 每句至多一次，前后要有文字。
+cover 和 shots 中的 file、start（秒）决定原片取景。center 横向归一化，0.5 为画心，endcenter 用于跟随人物横移。top、bottom 限定源帧可用高度。fill 为所占竖屏画高（晶光版 clean 开启时必须为 1），exposure 大于 1 时提亮。先检查原片旋转方向，确保区间足够。credit 可指定封面署名，subtitle 可写英文副题。emoji 的键是歌词起始帧的字符串。分组标记 | 每句至多一次，前后要有文字。
 
 | look | 构图与可选歌词字段 |
 |---|---|
@@ -36,13 +36,15 @@ cover 和 shots 中的 file、start（秒）决定原片取景。center 横向�
 
 ## 实物、字体和跟随裁切
 
+[晶光版](scene-review.md) 支持分组跟唱、笔画发光和按帧落下的水滴。使用旧版 ivory 的留白排版，请关闭 clean。
+
 给歌词行选择 `font`，普通中文用 `han`，重音可选 `brush` 手写或 `narrow` 窄体。`fx` 取 `shine` 扫光、`stamp` 弹入、`reveal` 笔触揭示、`dust` 冷灰消散。前三种还支持 `ink` 取 `crystal`、`scarlet`、`pearl`、`honey`、`chalk`、`mint` 或十六进制颜色。使用这些效果时整行合并显示，双行排版用原生 look 和竖线分组。
 
 在顶层增加实物和标记。格式依次为起始帧、结束帧（不含）、名称或透明 PNG、中心横坐标、中心纵坐标、相对画宽的尺寸。文件相对时间轴，避免在不可信的时间轴中引用私有文件。
 
 ```json
 {
-  "photos": [[0, 40, "sour", 0.72, 0.43, 0.23], [43, 87, "props/shoe.png", 0.26, 0.44, 0.24]],
+  "photos": [[0, 22, "sour", 0.72, 0.43, 0.23], [43, 63, "props/shoe.png", 0.26, 0.44, 0.24]],
   "marks": [[88, 107, "left", 0.28, 0.44, 0.18]]
 }
 ```

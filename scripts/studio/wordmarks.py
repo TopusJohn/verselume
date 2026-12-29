@@ -138,7 +138,7 @@ def dust(d, msg, x, y, w, h, age, left, alpha, strong):
         "narrow",
         "chalk" if strong else "#f2f6f8",
         False,
-        True,
+        not d.clean,
         18,
     )
     a = ease((age + 2) / 8)

@@ -68,6 +68,7 @@ class TestRender(unittest.TestCase):
             shutil.copy(ROOT / "references/frames.json", dest)
             run(SCRIPTS / "motion.py", dest / "frames.json", dest / "motion.mp4", "--width", 180)
             config = json.loads((dest / "night.json").read_text())
+            config.pop("clean", None)  # Pre-lustre timelines must still render.
             config["marks"] = [[5, 34, "toyota", 0.2, 0.24, 0.15]]
             config["shots"][0]["centers"] = [[0, 0.43], [35, 0.48]]
             (dest / "test.json").write_text(json.dumps(config))

@@ -10,7 +10,8 @@ import numpy as np
 from letterpress import Design, F, FONT, u, ease, label, place
 from mastering import prepare
 from follow import crop_expression
-from realprops import composite, NAMES, MORE
+from realprops import composite, BUILTIN
+from lustre import phrase
 from wordmarks import dust, wordmarks, paths as MARKS
 
 F.update(
@@ -164,7 +165,9 @@ def curve(k, ex):
     return np.uint8(np.clip(np.concatenate([v * b for b in bal]) * 255, 0, 255)).tolist()
 
 
-def plate(bg, s, h, key, iscover):
+def plate(bg, s, h, key, iscover, clean=False):
+    if clean:
+        return bg.point(curve(key, s.get("exposure", 1)))
     w, g = bg.size
     if key == "ivory":
         pic = Image.new("RGB", (w, h), "#f1efe5")
@@ -341,6 +344,9 @@ def lyric(d, c, i, cue, dur, beat):
     eng = all(ord(ch) < 128 or ch == "’" for ch in single)
     han = cue.get("font", han)
     effect = cue.get("fx")
+    if effect == "lustre":
+        phrase(d, cue, f, dur, ac, beat)
+        return
     if effect == "stair" and 1 <= len(single) <= 7 and not eng:
         step = min(0.15, 0.75 / len(single))
         for index, ch in enumerate(single):
@@ -623,7 +629,10 @@ def render(path, dest, w, cache=None, mode="movie", overwrite=False):
         times = [item["f"] for item in series] + [N]
         if times[0] != 0 or not all(a < b for a, b in zip(times, times[1:])):
             raise ValueError("Invalid edit points")
+    clean = c.get("clean", False)
     for shot in [*cuts, c["cover"]]:
+        if clean and shot.get("fill", 1) != 1:
+            raise ValueError("clean needs a full-height source. Set fill to 1.")
         if not (
             0 <= shot.get("top", 0) < shot.get("bottom", 1) <= 1
             and 0 < shot.get("fill", 1) <= 1
@@ -638,14 +647,21 @@ def render(path, dest, w, cache=None, mode="movie", overwrite=False):
             start, end, name, x, y, size = event
             if not (0 <= start < end <= N and 0 <= x <= 1 and 0 <= y <= 1 and 0 < size <= 1):
                 raise ValueError(event)
-            if layer == "photos" and name not in NAMES + MORE + ["sour"]:
+            if layer == "photos" and name not in BUILTIN:
                 asset = (path.parent / name).resolve()
                 if not asset.is_file() or asset.suffix.lower() != ".png":
                     raise ValueError(f"Check transparent PNG {name}")
                 event[2] = str(asset)
             if layer == "marks" and name not in MARKS and name not in ("toyota", "wechat"):
                 raise ValueError(name)
-    for cue in lyrics:
+    for index, cue in enumerate(lyrics):
+        if cue.get("fx") == "lustre":
+            end = lyrics[index + 1]["f"] if index + 1 < len(lyrics) else N
+            hit = cue.get("hit", 0)
+            if not isinstance(hit, int) or not 0 <= hit < end - cue["f"]:
+                raise ValueError(f"Accent outside the lyric interval {cue}")
+            if cue.get("lead_font", "han") not in F:
+                raise ValueError(cue)
         if cue.get("font", "han") not in F:
             raise ValueError(cue)
         if "|" in cue["text"] and (
@@ -663,8 +679,8 @@ def render(path, dest, w, cache=None, mode="movie", overwrite=False):
             raise FileExistsError(dst)
     s = c["cover"]
     bg = list(footage(path.parent, s, 1, w, h, key))[0]
-    frame = plate(bg, s, h, key, True)
-    d = Design(frame, 0)
+    frame = plate(bg, s, h, key, True, clean)
+    d = Design(frame, 0, clean=clean)
     poster(d, c)
     frame.save(jpg, quality=96, subsampling=0)
     if mode == "cover":
@@ -741,9 +757,9 @@ def render(path, dest, w, cache=None, mode="movie", overwrite=False):
                 beat = max(
                     (math.exp((b - i) * 0.26) for b in stats["beats"] if 0 <= i - b < 13), default=0
                 )
-                frame = plate(bg, s, h, key, False)
+                frame = plate(bg, s, h, key, False, clean)
                 # Use alpha only across the glyphs, never distort the artist plate.
-                d = Design(frame, i)
+                d = Design(frame, i, clean=clean)
                 accent = STYLES[key][0]
                 wordmarks(d, c.get("marks", []), accent, beat, quiet=key == "smoke")
                 for start, end, name, x, y, size in c.get("photos", []):

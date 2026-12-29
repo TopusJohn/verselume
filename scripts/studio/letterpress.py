@@ -67,7 +67,7 @@ def metalfill(key, mask, w, h):
 
 
 @lru_cache(175)
-def label(text, w, h, font, color, outline=False, shadow=True, spacing=0):
+def label(text, w, h, font, color, outline=False, shadow=True, spacing=0, glow=None):
     f = face(font)
     thickness = F[font][2]
     if spacing == 0:
@@ -93,7 +93,12 @@ def label(text, w, h, font, color, outline=False, shadow=True, spacing=0):
         )
         card.alpha_composite(tint(m, color))
         return card
-    if shadow:
+    if glow:
+        # Build both lobes from the same mask, centered on the strokes.
+        for radius, gain in ((0.102, 1.25), (0.025, 1.04)):
+            light = m.filter(ImageFilter.GaussianBlur(max(0.7, h * radius)))
+            card.alpha_composite(tint(light.point(lambda a: min(245, round(a * gain))), glow))
+    elif shadow:
         sh = m.filter(ImageFilter.GaussianBlur(max(1.0, h * 0.053))).point(
             lambda n: min(233, int(n * 1.56))
         )
@@ -130,7 +135,8 @@ def sheen(im, progress):
 
 
 class Design:
-    def __init__(self, canvas, i):
+    def __init__(self, canvas, i, *, clean=False):
+        self.clean = clean
         self.c = canvas
         self.w, self.h = canvas.size
         self.i = i
@@ -157,11 +163,13 @@ class Design:
         swipe=None,
         shine=0,
         zy=None,
+        glow=None,
     ):
         if a <= 0 or z < 0.002:
             return
         tex = label(
-            word, max(2, round(self.w * w)), max(2, round(self.w * h)), f, c, edge, shadow, tracking
+            word, max(2, round(self.w * w)), max(2, round(self.w * h)), f, c, edge,
+            shadow and not self.clean, tracking, glow
         )
         if swipe is not None:
             tex = reveal(tex, u(swipe))

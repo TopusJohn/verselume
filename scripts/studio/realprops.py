@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+import json
 from PIL import Image, ImageFilter, ImageChops
 from math import sin, cos, exp
 from letterpress import tint, ease, u
@@ -13,9 +14,22 @@ NAMES = ["mic", "vinyl", "jersey", "bottle", "plane", "letter", "umbrella", "jac
 MORE = "bear blue bolt moon malatang mahjong kite taxi torch sword knight helmet flower camera droplet clock".split()
 
 
+CROPS = json.loads((ASSETS / "crops.json").read_text(encoding="utf-8"))
+BUILTIN = frozenset([*NAMES, *MORE, "sour", *CROPS])
+
+
+@lru_cache(6)
+def sheet_image(file):
+    with Image.open(ASSETS / file) as sheet:
+        return sheet.convert("RGBA")
+
+
 @lru_cache(48)
 def photo(name, color):
-    if name in MORE:
+    if name in CROPS:
+        file, *bounds = CROPS[name]
+        tile = sheet_image(file).crop(bounds)
+    elif name in MORE:
         with Image.open(ASSETS / "story.png") as sheet:
             row, col = divmod(MORE.index(name), 4)
             x = [0, 314, 627, 941, 1254]
@@ -71,6 +85,11 @@ def composite(d, name, t, to, x, y, size, col, beat=0):
     direction = 1 if x > 0.5 else -1
     theta = f * 4 if name == "vinyl" else 3 * sin(f * 0.104) + direction * (1 - ent) * 18
     z = d.w * size / w * (0.68 + 0.32 * ent + beat * 0.06 + 0.07 * sin(f * 0.49) * exp(-f * 0.09))
+    if name in ("droplet", "teardrop"):
+        progress = f / max(1, to - t - 1)
+        y += 0.098 * progress**2 - 0.026
+        theta = 3 * sin(4 * progress)
+        out = 0
     if name == "plane":
         x -= 0.058 * (f / (to - t) - 0.5)
     y += 0.035 * (1 - ent) - 0.026 * out + 0.003 * sin(f * 0.17)
