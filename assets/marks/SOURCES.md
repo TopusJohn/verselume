@@ -1,0 +1,1 @@
+The Toyota and WeChat SVGs are from [Simple Icons v13](https://github.com/simple-icons/simple-icons/tree/13.0.0/icons), [CC0](https://github.com/simple-icons/simple-icons/blob/13.0.0/LICENSE.md). Trademarks belong to their respective owners. Check the applicable brand guidelines before publication.

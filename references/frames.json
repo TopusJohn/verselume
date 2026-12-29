@@ -1,0 +1,16 @@
+{
+  "fps": 30,
+  "frames": 90,
+  "audio": "mv.mp4",
+  "shots": [{"f": 0, "file": "mv.mp4", "push": 0.045}],
+  "cues": [
+    {"f": 0, "to": 44, "text": "等你的回音", "w": 0.64, "h": 0.10, "fx": "typeout", "swap": 23, "fade": 5, "residual": 0.18},
+    {"f": 23, "to": 44, "text": "回音", "w": 0.38, "h": 0.14, "colors": "y", "fx": "overlay", "sheen": true, "halo": "y"},
+    {"f": 44, "to": 90, "text": "隔着|雨声", "w": 0.54, "h": 0.10, "colors": "wc", "fx": "ripple"}
+  ],
+  "objects": [
+    {"f": 0, "to": 42, "name": "phone", "glow": "c", "x": 0.62, "y": 0.84, "w": 0.57, "fx": "buzz", "message": "在路上"},
+    {"f": 45, "to": 89, "name": "water", "glow": "b", "x": 0.5, "y": 0.49, "w": 0.68, "fx": "ring", "mode": "rebuild"}
+  ],
+  "particles": [{"f": 42, "to": 90, "kind": "rain", "n": 76}]
+}

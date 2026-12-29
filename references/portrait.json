@@ -1,0 +1,101 @@
+{
+  "id": "01",
+  "title": "夜航",
+  "artist": "VerseLume",
+  "audio": "song.m4a",
+  "start": 0,
+  "frames": 108,
+  "look": "letter",
+  "cover": {
+    "file": "mv.mp4",
+    "start": 0.23,
+    "center": 0.47,
+    "top": 0.04,
+    "bottom": 0.96,
+    "fill": 1
+  },
+  "shots": [
+    {
+      "f": 0,
+      "file": "mv.mp4",
+      "start": 0,
+      "center": 0.47,
+      "endcenter": 0.5,
+      "top": 0.04,
+      "bottom": 0.96,
+      "fill": 1,
+      "exposure": 1.05
+    },
+    {
+      "f": 49,
+      "file": "mv.mp4",
+      "start": 2,
+      "center": 0.56,
+      "fill": 1
+    }
+  ],
+  "lyrics": [
+    {
+      "f": 0,
+      "text": "把夜色|倒进杯里"
+    },
+    {
+      "f": 37,
+      "text": "让唱片转起来",
+      "fx": "shine",
+      "font": "narrow",
+      "ink": "crystal"
+    },
+    {
+      "f": 74,
+      "text": "月亮也跟着摇摆",
+      "fx": "stamp",
+      "font": "brush",
+      "ink": "honey"
+    }
+  ],
+  "subtitle": "Night Shift",
+  "photos": [
+    [
+      0,
+      37,
+      "sour",
+      0.52,
+      0.388,
+      0.385
+    ],
+    [
+      37,
+      74,
+      "vinyl",
+      0.52,
+      0.388,
+      0.39
+    ],
+    [
+      74,
+      108,
+      "chrome",
+      0.52,
+      0.39,
+      0.38
+    ]
+  ],
+  "sfx": [
+    [
+      5,
+      "glass",
+      0.16
+    ],
+    [
+      39,
+      "zip",
+      0.1
+    ],
+    [
+      76,
+      "sparkle",
+      0.12
+    ]
+  ]
+}

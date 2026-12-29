@@ -1,0 +1,12 @@
+.DS_Store
+*.dylib
+__pycache__/
+*.py[cod]
+.venv/
+*.mp4
+*.m4a
+*.wav
+*.mov
+*.lrc
+*.faces
+demo-output*/
