@@ -11,6 +11,8 @@ description: 制作或返修抖音竖屏歌词短片，保留完整 verse，支�
 
 制作或返修说唱片段时，先读[唱段、出镜与歌词校对](references/verses.md)。用人物出镜依据选封面，按句子和换人点选择时长，逐句复听方言与中英混唱。关键词可用 scripts/studio/wordmarks.py 的符号和灰白消散字。字幕排版不能悄悄改词。
 
+选段前读[完整唱段复核](references/review.md)。从整首录音确定主歌或副歌的首字、最后一个尾音和必须听到的句子，独立填写 selection。歌名作为副歌重心时，首轮开头必须唱出，片头标题不计数。交片前运行 `scripts/studio/review.py`，复听 in.wav 和 out.wav，查看每支的画面索引与封面。逐项处理报错，另行核对实际唱词、歌手身份和口型。
+
 ## 优先使用歌手实拍
 
 要做歌手短片、人物封面，或希望多首歌各有风格，先读[人物实拍剪辑](references/portrait.md)，使用 scripts/studio/portrait.py 和[时间轴示例](references/portrait.json)。默认用非现场版本，核对歌名、录音版本和唱段。封面与第一帧都看得到歌手。优先用表情、动作和景别完成转场，字幕避开眼睛。根据歌词偶尔加 emoji。用户点名发光特效时再增加光效层。

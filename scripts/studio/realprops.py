@@ -10,9 +10,18 @@ ASSETS = Path(__file__).resolve().parents[2] / "assets" / "photo"
 NAMES = ["mic", "vinyl", "jersey", "bottle", "plane", "letter", "umbrella", "jacket", "chrome"]
 
 
-@lru_cache(36)
+MORE = "bear blue bolt moon malatang mahjong kite taxi torch sword knight helmet flower camera droplet clock".split()
+
+
+@lru_cache(48)
 def photo(name, color):
-    if name in NAMES:
+    if name in MORE:
+        with Image.open(ASSETS / "story.png") as sheet:
+            row, col = divmod(MORE.index(name), 4)
+            x = [0, 314, 627, 941, 1254]
+            y = [0, 313, 622, 941, 1254]
+            tile = sheet.crop((x[col], y[row], x[col + 1], y[row + 1])).convert("RGBA")
+    elif name in NAMES:
         sheet = Image.open(ASSETS / "objects.png").convert("RGBA")
         row, col = divmod(NAMES.index(name), 3)
         x = [0, 0.33, 0.68, 1]

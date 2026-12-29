@@ -10,7 +10,7 @@ import numpy as np
 from letterpress import Design, F, FONT, u, ease, label, place
 from mastering import prepare
 from follow import crop_expression
-from realprops import composite, NAMES
+from realprops import composite, NAMES, MORE
 from wordmarks import dust, wordmarks, paths as MARKS
 
 F.update(
@@ -340,6 +340,72 @@ def lyric(d, c, i, cue, dur, beat):
     n = nwidth(single)
     eng = all(ord(ch) < 128 or ch == "’" for ch in single)
     han = cue.get("font", han)
+    effect = cue.get("fx")
+    if effect == "stair" and 1 <= len(single) <= 7 and not eng:
+        step = min(0.15, 0.75 / len(single))
+        for index, ch in enumerate(single):
+            progress = ease((f + 4 - index * 1.4) / 6) if i else 1
+            rise = 0.03 * (1 - progress) - 0.008 * math.sin((f - index * 2) * 0.33) * math.exp(
+                -f * 0.058
+            )
+            d.text(
+                ch,
+                0.48 + (index - (len(single) - 1) / 2) * step,
+                y + rise,
+                step * 0.99,
+                0.15,
+                han,
+                white if index < 2 else cue.get("ink", "pearl"),
+                (index * 2 - 5) * (1 - progress),
+                a * (0.63 + 0.37 * progress),
+                0.88 + 0.12 * progress,
+                shine=u((f - index * 2) / 10),
+            )
+        return
+    if effect in ("flash", "lift", "echo", "stair"):
+        face = cue.get("font", latin if eng else han)
+        width = min(0.75, max(0.24, n * 0.14))
+        accent = cue.get("ink", "chalk" if key == "smoke" else "pearl")
+        if effect == "echo":
+            for copy in (2, 1):
+                d.text(
+                    single,
+                    0.48 + 0.005 * copy,
+                    y - 0.047 * copy - 0.015 * enter,
+                    width,
+                    0.124,
+                    face,
+                    ac,
+                    a=0.24 * a / copy,
+                    edge=True,
+                )
+        if effect == "flash" and f < 6:
+            for side in (-1, 1):
+                d.text(
+                    single,
+                    0.48 + side * 0.028 * (1 - enter),
+                    y,
+                    width,
+                    0.131,
+                    face,
+                    ac,
+                    a=0.32 * (1 - enter),
+                    edge=True,
+                )
+        rise = 0.042 * (1 - enter) ** 2 if effect == "lift" else 0
+        d.text(
+            single,
+            0.48,
+            y + rise,
+            width,
+            0.131,
+            face,
+            accent,
+            a=a,
+            z=1 + 0.025 * beat,
+            shine=u(f / 13) if effect == "flash" else 0,
+        )
+        return
     if cue.get("fx") == "dust":
         dust(d, single, 0.49, y, min(0.76, 0.115 * n), 0.11, f, left, a, cue.get("accent", False))
         return
@@ -572,7 +638,7 @@ def render(path, dest, w, cache=None, mode="movie", overwrite=False):
             start, end, name, x, y, size = event
             if not (0 <= start < end <= N and 0 <= x <= 1 and 0 <= y <= 1 and 0 < size <= 1):
                 raise ValueError(event)
-            if layer == "photos" and name not in NAMES + ["sour"]:
+            if layer == "photos" and name not in NAMES + MORE + ["sour"]:
                 asset = (path.parent / name).resolve()
                 if not asset.is_file() or asset.suffix.lower() != ".png":
                     raise ValueError(f"Check transparent PNG {name}")

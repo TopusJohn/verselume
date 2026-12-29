@@ -11,7 +11,7 @@ STUDIO = SCRIPTS / "studio"
 sys.path.insert(0, str(STUDIO))
 import portrait
 from follow import follow, crop_expression
-from realprops import photo, NAMES
+from realprops import photo, NAMES, MORE
 from wordmarks import stamp
 from soundfx import mix
 
@@ -33,7 +33,7 @@ class TestRender(unittest.TestCase):
             crop_expression([[5, 0.4], [5, 0.6]], 1920, 608)
 
     def test_objects(self):
-        for name in NAMES + ["sour"]:
+        for name in NAMES + MORE + ["sour"]:
             obj, width = photo(name, "#f8e6c1")
             self.assertTrue(obj.getbbox())
             self.assertGreater(width, 100)
@@ -53,7 +53,7 @@ class TestRender(unittest.TestCase):
             d = portrait.Design(canvas, 5)
             cfg = dict(look=key, title="夜航", artist="VerseLume")
             portrait.poster(d, cfg)
-            for fx in ["shine", "stamp", "dust", "reveal", None]:
+            for fx in ["shine", "stamp", "dust", "reveal", "stair", "lift", "flash", "echo", None]:
                 row = dict(text="夜航", f=0, fx=fx)
                 portrait.lyric(d, cfg, 5, row, 15, 0.1)
             self.assertTrue(canvas.getbbox())
@@ -73,6 +73,9 @@ class TestRender(unittest.TestCase):
             (dest / "test.json").write_text(json.dumps(config))
             run(STUDIO / "portrait.py", dest / "test.json", "--width", 180, "--out", dest / "check")
             run(STUDIO / "verify.py", dest / "check", dest / "test.json")
+            run(STUDIO / "review.py", dest / "check", dest / "test.json", "--out", dest / "reports")
+            for item in ("in.wav", "out.wav", "sheet.jpg", "review.json"):
+                self.assertTrue((dest / "reports" / config["id"] / item).stat().st_size)
             if sys.platform == "darwin" and shutil.which("clang"):
                 run(STUDIO / "autoframe.py", dest / "night.json", dest / "tracked.json")
 

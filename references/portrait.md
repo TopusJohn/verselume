@@ -49,6 +49,8 @@ cover 和 shots 中的 file、start（秒）决定原片取景。center 横向�
 
 内置 photos 有 sour、mic、vinyl、jersey、bottle、plane、letter、umbrella、jacket、chrome。marks 可用 left、right、mill、snow、water、toyota、wechat 等，完整名称见 scripts/studio/wordmarks.py。外部文件只用于 photos。
 
+另有 16 件写实贴图。bear 为绿绒熊，blue 为蓝蝶，bolt 为闪电，moon 为月亮，malatang 为麻辣烫，mahjong 为麻将牌，kite 为风筝，taxi 为出租车，torch 为火把，sword 为剑，knight 为马头棋子，helmet 为头盔，flower 为花，camera 为相机，droplet 为水滴，clock 为时钟。优先按词义挑选，遇到已有画面特写可略过。短句的 stair、echo、lift、flash 用法和选段字段见[完整唱段复核](review.md)。
+
 镜头可以加 `"centers": [[0,0.42],[16,0.51],[29,0.57]]`。帧号从该镜头起点计，中心按原图宽度归一化。centers 比 endcenter 优先。macOS 配备 clang 时可选本地检测，命令会在原目录新建时间轴，临时人脸框用完即清理。
 
 ```bash
