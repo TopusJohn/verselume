@@ -14,6 +14,12 @@ VerseLume 是一套可以装进 AI 助手的 [Agent Skill](SKILL.md)，也能从
 
 [安装与试跑](#安装与试跑) · [复现首页动图](#复现首页动图) · [让字跟着镜头走](#让字跟着镜头走) · [批量检查](#批量检查)
 
+## 看完整作品
+
+在抖音 [@作业纸](https://www.douyin.com/user/MS4wLjABAAAASdfx2LbH5RjFEVxObES9Em3jVwGSO7-Lkn9rqgcY-6OAfZhP-LvFg4Lv5vWqUUIA) 看实拍画面里的人物、歌词和音乐如何配合。
+
+[艾志恒 Asen《在雨后醒来》](https://www.douyin.com/video/7724744143167114515)　·　[艾志恒 Asen《唯唯》](https://www.douyin.com/video/7724734019836890408)
+
 ## 先试一句提示词
 
 > 用 $verselume 把这段 MV 剪成 9∶16。保留第二段主歌，唱完尾句再收。前半段让字沿车窗移动，切到正脸时换到肩侧。第一次唱到雨，让水滴点亮一个字。第二次让字映到水面上。先出小样，再导出视频和独立封面。
